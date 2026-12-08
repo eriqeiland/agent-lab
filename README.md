@@ -1,0 +1,77 @@
+# Agentic Architecture Lab
+
+A hands-on lab for going deep on **agentic architecture and leading practices** on
+Google Cloud — built around the **Google Cloud Certified — Professional Agentic
+Architect (PAA)** exam.
+
+**Gear:** MacBook (local) + Antigravity workspace (dev, tests, CI) + Google Cloud
+project `agent-lab` (cloud, \$20/month budget alert, dry run by default).
+
+---
+
+## Target certification: Professional Agentic Architect (PAA)
+
+Google Cloud's hybrid agentic certification has **two parts** (both required):
+1. **Part 1:** 2-hour proctored multiple-choice exam (50–60 questions, Pearson).
+2. **Part 2:** Distinct hands-on challenge labs on Google Skills (unlocked after
+   passing Part 1; <5 hours, 2-month window).
+
+Free prep: [GEAR (35 monthly Google Skills credits)](https://developers.google.com/program/gear),
+[PAA Learning Path](https://www.skills.google/paths/4525), and
+[Official PAA Exam Page](https://cloud.google.com/learn/certification/agentic-architect).
+
+### Exam domains mapped to our 8 labs
+
+| PAA Section | Weight | Covered by |
+|---|---|---|
+| **1. Building agents using low-code tools** (Agent Designer, CX Agent Studio, Agent Search, RAG Engine) | ~13% | Lab 1 (grounding concepts) + Google Skills low-code labs |
+| **2. Using coding agents for app development** (Antigravity skills/rules/hooks/subagents, MCP, Agents CLI, GKE Agent Sandbox) | ~17% | Using Antigravity daily + Lab 4 (MCP) + Lab 8 (sandboxes) |
+| **3. Developing custom agents** (ADK, workflows, multi-agent, MCP, A2A, memory/state) | ~33% | Labs 1, 2, 3, 4, 5 |
+| **4. Evaluating and deploying agentic workflows** (ADK `evalset`, Online Monitors, Agent Runtime vs. Cloud Run vs. GKE, tracing) | ~22% | Labs 6, 7 |
+| **5. Securing and governing agentic workflows** (Agent Identity, PAB, 2-/3-legged OAuth, Agent Gateway, Model Armor, HITL, DLP) | ~15% | Lab 8 + repo guardrails |
+
+---
+
+## The 8 labs
+
+Each lab produces **runnable code + offline tests + a 1-page ADR** in `docs/adr/`.
+
+| # | Folder | Pattern | Status |
+|---|---|---|---|
+| 1 | [`labs/01-single-agent-tools`](labs/01-single-agent-tools/) | Single ADK agent + narrow, typed tools (`study_buddy`) | Starter ready |
+| 2 | `labs/02-workflow-agents` | Sequential, Parallel, and Loop agents (deterministic control) | Next |
+| 3 | `labs/03-multi-agent-coordinator` | Coordinator + specialists, handoffs, Cloud Trace | Planned |
+| 4 | `labs/04-mcp-tools` | Custom MCP server shared by Antigravity and ADK | Planned |
+| 5 | `labs/05-memory-and-rag` | Session state, long-term memory, Vertex AI RAG / BigQuery | Planned |
+| 6 | `labs/06-evals-and-ci` | ADK `evalset`, trajectory checks, CI regression gate | Planned |
+| 7 | `labs/07-deploy-and-a2a` | Agent Runtime vs. Cloud Run, A2A Agent Cards, private auth | Planned |
+| 8 | `labs/08-security-governance` | Agent Identity, OAuth delegation, Model Armor, HITL gate | Planned |
+
+---
+
+## Quick start (local, \$0)
+
+```bash
+pip install -r requirements.txt
+pytest -q                              # offline unit tests, no API key needed
+cd labs/01-single-agent-tools
+adk run study_buddy                    # uses GOOGLE_API_KEY from Settings > Environment
+```
+
+## Cloud setup (when ready for Labs 5–8)
+
+1. Create a separate GCP project (e.g. `agent-lab-dev`) and link billing in the Console.
+2. Set `LAB_PROJECT_ID` (and optionally `GCP_BILLING_ACCOUNT`) in Antigravity **Settings > Environment**,
+   or copy `config/lab.env.example` to `config/lab.env` (git-ignored).
+3. Every script is a **dry run by default** — only `DRY_RUN=0` makes changes:
+   ```bash
+   bash scripts/01_enable_apis.sh          # dry run
+   bash scripts/02_budget_alert.sh         # dry run ($20/month default)
+   DRY_RUN=0 bash scripts/01_enable_apis.sh
+   DRY_RUN=0 bash scripts/02_budget_alert.sh
+   ```
+
+## Guardrails
+- **Cost:** \$20/month budget alert before deploying; Cloud Run scales to zero with `--max-instances`.
+- **Keys:** `GOOGLE_API_KEY` and service-account keys live only in Settings > Environment or Secret Manager — never in chat or git.
+- **Least privilege:** separate ops and runtime service accounts; no Owner for automation.
