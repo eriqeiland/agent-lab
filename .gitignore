@@ -6,3 +6,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 .adk/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
