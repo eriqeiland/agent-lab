@@ -20,6 +20,19 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Lab tests (offline, no key)
         run: pytest -q
+      - name: Test-tampering floor guard (Harness Layer 2)
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+          MIN_TESTS = 50
+          out = subprocess.check_output(["pytest", "--collect-only", "-q"], text=True)
+          m = re.search(r"(\d+)\s+tests?\s+collected", out)
+          count = int(m.group(1)) if m else 0
+          print(f"Collected {count} offline tests (floor: {MIN_TESTS}).")
+          if count < MIN_TESTS:
+              print(f"ERROR: Test count {count} fell below floor {MIN_TESTS}!", file=sys.stderr)
+              sys.exit(1)
+          PY
       - name: Zone-0 synthetic-data & secret guard
         run: |
           python3 - <<'PY'

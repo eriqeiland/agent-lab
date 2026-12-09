@@ -45,7 +45,9 @@ Each lab produces **runnable code + offline tests + a 1-page ADR** in `docs/adr/
 | 5 | `labs/05-memory-and-rag` | Session state, long-term memory, Vertex AI RAG / BigQuery | Planned |
 | 6 | `labs/06-evals-and-ci` | ADK `evalset`, trajectory checks, CI regression gate | Planned |
 | 7 | `labs/07-deploy-and-a2a` | Agent Runtime vs. Cloud Run, A2A Agent Cards, private auth | Planned |
-| 8 | `labs/08-security-governance` | Agent Identity, OAuth delegation, Model Armor, HITL gate | Planned |
+| 8 | [`labs/08-security-governance`](labs/08-security-governance/) | ADK runtime guardrails (`before_model`, `before_tool`, `after_model`), HITL gate, Model Armor seam (`guarded_dct_advisor`) | Ready (11 tests) |
+
+> **Harness Engineering:** See [`AGENTS.md`](AGENTS.md) (context map & failure memory), [`.agents/skills/adk-lab-builder/SKILL.md`](.agents/skills/adk-lab-builder/SKILL.md), and [`docs/adr/006-agent-security-harness.md`](docs/adr/006-agent-security-harness.md).
 
 ---
 
