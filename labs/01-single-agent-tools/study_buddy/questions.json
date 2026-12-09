@@ -1,0 +1,142 @@
+[
+  {
+    "id": "s1-q1",
+    "section": "1",
+    "section_name": "Section 1: Low-code tools (13%)",
+    "question": "A support team wants to prototype a stateful returns workflow with pages, transition routes, and connectors to internal policy PDFs without writing Python. Which Google Cloud tool fits best?",
+    "options": [
+      "Gemini Enterprise Agent Designer / CX Agent Studio with Agent Search",
+      "GKE Autopilot with a custom Python container",
+      "Cloud Build triggers with Cloud Functions",
+      "BigQuery ML with Vertex AI Pipelines"
+    ],
+    "answer_index": 0,
+    "explanation": "Section 1 covers low-code state-based workflows (pages, transition routes, event handlers) in Agent Designer / CX Agent Studio, grounded via Agent Search / Vertex AI RAG Engine."
+  },
+  {
+    "id": "s1-q2",
+    "section": "1",
+    "section_name": "Section 1: Low-code tools (13%)",
+    "question": "An enterprise agent must answer questions using internal product demo videos, audio recordings, and PDF manuals. What retrieval architecture should you choose?",
+    "options": [
+      "Paste transcripts into the system instruction",
+      "Vertex AI RAG Engine / Agent Search with multimodal data store connectors",
+      "Cloud SQL with full-text LIKE queries",
+      "Model Armor prompt caching"
+    ],
+    "answer_index": 1,
+    "explanation": "Vertex AI RAG Engine and Agent Search ingest and index unstructured multimodal enterprise data (video, audio, images, docs) for grounded retrieval."
+  },
+  {
+    "id": "s2-q1",
+    "section": "2",
+    "section_name": "Section 2: Coding agents (17%)",
+    "question": "Your engineering org wants every developer using Antigravity to follow the same PR review checklist and access internal Jira and Drive tools consistently. What should you configure?",
+    "options": [
+      "Ask developers to paste the checklist into every chat",
+      "Custom Antigravity skills/rules plus shared MCP servers",
+      "Grant every developer roles/owner on the GCP project",
+      "Deploy a separate Cloud Run service per developer"
+    ],
+    "answer_index": 1,
+    "explanation": "Section 2 emphasizes standardizing enterprise coding-agent workflows with Antigravity skills, rules, hooks, subagents, and Model Context Protocol (MCP) servers."
+  },
+  {
+    "id": "s2-q2",
+    "section": "2",
+    "section_name": "Section 2: Coding agents (17%)",
+    "question": "A coding agent needs to run untrusted generated code and install dependencies safely during automated refactoring. Where should it execute?",
+    "options": [
+      "Directly on the production Cloud Run instance",
+      "In an isolated sandbox such as GKE Agent Sandbox or Cloud Workstations",
+      "Inside Secret Manager",
+      "In the user's browser via localStorage"
+    ],
+    "answer_index": 1,
+    "explanation": "Untrusted agent-generated code must run in an isolated sandbox (e.g., GKE Agent Sandbox, Cloud Workstations, or Antigravity's remote VM sandbox) to limit blast radius."
+  },
+  {
+    "id": "s3-q1",
+    "section": "3",
+    "section_name": "Section 3: Custom agents (33%)",
+    "question": "You need a strict 3-step pipeline (extract -> validate -> format) followed by a critique-and-revise loop capped at 3 retries. Which ADK pattern fits best?",
+    "options": [
+      "One LLM Agent with a long prompt asking it to repeat 3 times",
+      "SequentialAgent wrapping the steps and a LoopAgent with max_iterations=3 and an escalate stop tool",
+      "ParallelAgent for all steps simultaneously",
+      "Agent Gateway routing rules"
+    ],
+    "answer_index": 1,
+    "explanation": "Use deterministic workflow agents (SequentialAgent, LoopAgent with max_iterations) whenever control flow is known upfront; reserve LLM routing for open-ended decisions."
+  },
+  {
+    "id": "s3-q2",
+    "section": "3",
+    "section_name": "Section 3: Custom agents (33%)",
+    "question": "What is the key architectural difference between MCP and A2A?",
+    "options": [
+      "MCP is for Google Cloud only; A2A is for local laptops only",
+      "MCP connects an agent to tools/data sources; A2A lets independent agents discover and delegate tasks to each other",
+      "A2A replaces OAuth; MCP replaces IAM",
+      "MCP is only for low-code agents; A2A is only for GKE"
+    ],
+    "answer_index": 1,
+    "explanation": "MCP (Model Context Protocol) standardizes agent-to-tool/data connections; A2A (Agent2Agent) standardizes agent-to-agent discovery (Agent Cards) and task delegation."
+  },
+  {
+    "id": "s4-q1",
+    "section": "4",
+    "section_name": "Section 4: Eval & deploy (22%)",
+    "question": "After a prompt edit, an agent still produces a plausible final answer but stopped calling the pricing lookup tool and started guessing prices. Which evaluation catches this in CI?",
+    "options": [
+      "Final-response BLEU score only",
+      "ADK evalset checking expected tool-call trajectory as well as final response",
+      "HTTP 200 health checks on Cloud Run",
+      "Unit testing only the JSON serializer"
+    ],
+    "answer_index": 1,
+    "explanation": "Trajectory evaluation (ADK evalset) verifies the agent actually called the right tools with the right arguments, not just that the final text sounds plausible."
+  },
+  {
+    "id": "s4-q2",
+    "section": "4",
+    "section_name": "Section 4: Eval & deploy (22%)",
+    "question": "You want to deploy an ADK agent with managed sessions, long-term memory, and built-in tracing without managing Dockerfiles or clusters. Which runtime is the best fit?",
+    "options": [
+      "Vertex AI Agent Engine (Agent Runtime)",
+      "Compute Engine bare VM",
+      "Cloud Storage static hosting",
+      "GKE Standard with manual node pools"
+    ],
+    "answer_index": 0,
+    "explanation": "Vertex AI Agent Engine (Agent Runtime) provides managed sessions, memory, scaling, and tracing out of the box. Choose Cloud Run for custom stateless containers or GKE for deep cluster/GPU/sandbox control."
+  },
+  {
+    "id": "s5-q1",
+    "section": "5",
+    "section_name": "Section 5: Security & governance (15%)",
+    "question": "An agent must read only the signed-in employee's own Gmail and Calendar—never another employee's data. Which authentication pattern is required?",
+    "options": [
+      "A shared API key stored in .env",
+      "3-legged OAuth (delegated user identity) rather than a broad service account",
+      "2-legged OAuth with roles/owner",
+      "Disabling authentication behind a VPC"
+    ],
+    "answer_index": 1,
+    "explanation": "3-legged OAuth delegates the specific user's permissions to the agent (act-on-behalf-of-user). 2-legged OAuth is for the agent acting as its own identity."
+  },
+  {
+    "id": "s5-q2",
+    "section": "5",
+    "section_name": "Section 5: Security & governance (15%)",
+    "question": "You need to block prompt-injection attempts, redact PII before it reaches the model, and require human approval before an agent issues refunds over $100. What combination applies?",
+    "options": [
+      "Agent Gateway + Model Armor + Sensitive Data Protection (DLP) + Human-in-the-Loop (HITL) approval gate",
+      "Cloud CDN + Cloud Armor DDoS only",
+      "Increasing temperature to 0",
+      "Setting max_iterations=1"
+    ],
+    "answer_index": 0,
+    "explanation": "Section 5 combines Agent Gateway for traffic governance, Model Armor for prompt-injection/safety inspection, Sensitive Data Protection for PII redaction, and HITL gates for high-impact tool calls."
+  }
+]

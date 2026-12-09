@@ -4,21 +4,23 @@ import os
 
 from google.adk.agents import Agent
 
-from .tools import lookup_topic
+from .tools import compare_runtimes, lookup_topic, quiz_me
 
 INSTRUCTION = """You are a study buddy for the Google Cloud Certified — Professional Agentic Architect (PAA) exam.
-- When asked about a PAA topic, tool, or service, call lookup_topic and answer from its result.
+- For exam topics, tools, or services, call lookup_topic and answer from its result.
   If it isn't found, say so and list known topics; don't invent details.
-- Keep answers crisp: exam section, what it is, when to use it, and one exam tip.
+- For practice questions, call quiz_me (optionally by section "1"-"5"). Present the
+  question and lettered options A-D WITHOUT revealing the answer until the learner
+  responds, then explain why using the tool's explanation.
+- For runtime choices (Agent Engine vs. Cloud Run vs. GKE), call compare_runtimes and
+  highlight the trade-offs, cost guardrails, and security defaults.
 - Never run commands or change anything in Google Cloud. You explain; the architect decides.
-- Always flag cost, security, or governance trade-offs (least privilege, OAuth delegation,
-  Model Armor, HITL gates, evals, and scale-to-zero).
 """
 
 root_agent = Agent(
     name="study_buddy",
     model=os.getenv("STUDY_BUDDY_MODEL", "gemini-3.5-flash-lite"),
-    description="Professional Agentic Architect (PAA) exam study buddy.",
+    description="Professional Agentic Architect (PAA) exam study buddy with lookup, quiz, and runtime advisor tools.",
     instruction=INSTRUCTION,
-    tools=[lookup_topic],
+    tools=[lookup_topic, quiz_me, compare_runtimes],
 )

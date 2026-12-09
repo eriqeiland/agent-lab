@@ -38,9 +38,9 @@ Each lab produces **runnable code + offline tests + a 1-page ADR** in `docs/adr/
 
 | # | Folder | Pattern | Status |
 |---|---|---|---|
-| 1 | [`labs/01-single-agent-tools`](labs/01-single-agent-tools/) | Single ADK agent + narrow, typed tools (`study_buddy`) | Starter ready |
-| 2 | `labs/02-workflow-agents` | Sequential, Parallel, and Loop agents (deterministic control) | Next |
-| 3 | `labs/03-multi-agent-coordinator` | Coordinator + specialists, handoffs, Cloud Trace | Planned |
+| 1 | [`labs/01-single-agent-tools`](labs/01-single-agent-tools/) | Single ADK agent + 3 narrow, typed tools (`study_buddy`) | Ready (22 tests) |
+| 2 | [`labs/02-workflow-agents`](labs/02-workflow-agents/) | `SequentialAgent` + `LoopAgent` (`arch_review_pipeline`) | Ready (4 tests) |
+| 3 | `labs/03-multi-agent-coordinator` | Coordinator + specialists, handoffs, Cloud Trace | Next |
 | 4 | `labs/04-mcp-tools` | Custom MCP server shared by Antigravity and ADK | Planned |
 | 5 | `labs/05-memory-and-rag` | Session state, long-term memory, Vertex AI RAG / BigQuery | Planned |
 | 6 | `labs/06-evals-and-ci` | ADK `evalset`, trajectory checks, CI regression gate | Planned |
