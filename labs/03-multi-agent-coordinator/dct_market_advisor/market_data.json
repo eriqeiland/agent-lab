@@ -1,0 +1,58 @@
+{
+  "commercial_layers": {
+    "hyperscalers": {
+      "layer": "Layer 1: Hyperscalers",
+      "players": ["AWS", "Microsoft", "Google", "Meta", "Oracle"],
+      "model": "Keep core L2-L4 critical ops in-house (0.15-0.30 FTE/MW core ops on >100 MW campuses) + run $100M+ training academies; outsource builds, structured cabling, commissioning, and peak waves.",
+      "pay_signal": "L3/L4 base $95k-$125k ($135k+ TC); Google US bands $80k-$173k."
+    },
+    "colocation": {
+      "layer": "Layer 2: Colocation & Wholesale Operators",
+      "players": ["Equinix", "Digital Realty", "QTS", "Vantage", "CyrusOne", "Switch", "Iron Mountain"],
+      "model": "Space/power/cross-connects plus high-margin, campus-bound Remote Hands ($125-$250/hr business, $160-$375/hr after-hours) and Smart Hands ($200-$350/hr).",
+      "pay_signal": "Multi-tenant 20 MW colo needs 4-8 total jobs/MW due to tenant churn and Smart Hands."
+    },
+    "facilities_mep": {
+      "layer": "Layer 3: Critical Facilities (IFM), MEP & Power/Thermal OEMs",
+      "players": ["CBRE Data Center Solutions", "JLL", "Vertiv", "Schneider Electric", "Eaton", "EMCOR", "Comfort Systems USA"],
+      "model": "Grey-space power/cooling/commissioning (8-16% EBITDA) rapidly acquiring white-space cabling & direct-to-chip liquid cooling services ('grid-to-chip').",
+      "pay_signal": "CFE median $97k-$108k; top HV/commissioning & liquid-cooling specialists $240k-$300k w/ OT."
+    },
+    "pure_play_dct": {
+      "layer": "Layer 4: Pure-Play DCT Ops, Integrators & Staffing",
+      "players": ["Salute Mission Critical", "Direct Line Global / Onnec (CBRE)", "WWT", "Milestone", "Pomeroy", "TEKsystems", "Insight Global"],
+      "model": "Multi-site GPU staging, 24/7 managed DCT ops, and contingent staffing (25-50% standard markup; 60-75% scarce specialist markup; 15-30% conversion fees).",
+      "pay_signal": "IT/break-fix DCT base $47k-$98k (median $65k-$72k); 25-28% annual industry poaching."
+    }
+  },
+  "ma_deals": {
+    "eaton_boyd": {"acquirer": "Eaton", "target": "Boyd Thermal", "value": "$9.5B", "date": "Closed Mar 2026", "rationale": "Grid-to-chip liquid cooling + electrical consolidation for 100kW+ AI racks."},
+    "schneider_motivair": {"acquirer": "Schneider Electric", "target": "Motivair (75% stake)", "value": "$850M cash (~$1.13B EV)", "date": "Closed 2025", "rationale": "Integrated CDU / direct-to-chip liquid cooling hardware and field services."},
+    "vertiv_purgerite": {"acquirer": "Vertiv", "target": "PurgeRite", "value": "~$1.0B + $250M earnout", "date": "Nov 2025", "rationale": "Specialized liquid-cooling flushing, maintenance, and thermal field services."},
+    "cbre_onnec": {"acquirer": "CBRE", "target": "Onnec", "value": "Up to $1.01B ($610M cash + $400M earnout)", "date": "Oct 2026", "rationale": "Grey-to-white-space convergence (+800 European cabling/rack techs on top of Direct Line Global)."},
+    "salute_t5": {"acquirer": "Salute Mission Critical", "target": "T5 Operations", "value": "Undisclosed", "date": "Announced Sep 2026 / Closed Nov 2026", "rationale": "Scaled veteran-heavy pure-play ops to 3,800+ staff and 15+ GW across 150+ markets (after Keysource/ADCC & Northshore)."}
+  },
+  "pubsec_levels": {
+    "fedramp_moderate": {
+      "level": "FedRAMP Moderate / GovRAMP Moderate (SLED)",
+      "clearance": "No federal security clearance; background check; US-person optional unless ITAR/CJIS/FTI.",
+      "timeline": "3-12 months (state CISO risk acceptance; no federal ATO for SLED).",
+      "vehicles": ["NASPO ValuePoint", "Sourcewell", "State master contracts", "GSA MAS (SIN 518210C)"],
+      "ops_constraints": "Tighter post-ARPA budgets, GovRAMP/CJIS/IRS Pub 1075 overlays, civil-service/union rules; colo buildings provide NIST 800-53 physical controls (not FedRAMP ATOs)."
+    },
+    "dod_il5": {
+      "level": "DoD Impact Level 5 (IL5 — CUI / National Security Systems)",
+      "clearance": "Verified US citizens required for all privileged & physical access; Secret often required.",
+      "timeline": "Secret clearance ~156 days (DCSA FY26 fastest 90%); 12-24 mo capture + ATO.",
+      "vehicles": ["DoD JWCC ($9B ceiling -> JWCC Next / UCM Premier)", "GSA MAS", "SBA 8(a)/SDVOSB/HUBZone set-asides"],
+      "ops_constraints": "Dedicated physical hardware separation from non-federal tenants, mandatory on-site US citizens, SCA prevailing wage/fringe floors, 9-14% GovCon prime EBITDA."
+    },
+    "dod_il6_scif": {
+      "level": "DoD IL6 (Secret) / Top Secret / SCI (ICD 705 SCIF)",
+      "clearance": "Active Secret, TS (~227 days), or TS/SCI + Polygraph (12-18+ months end-to-end; employer-sponsored only).",
+      "timeline": "ICD 705 RF-shielded SCIF buildouts run $350-$1,000+/sq ft and up to 36 months for accreditation.",
+      "vehicles": ["DoD JWCC", "IC C2E", "NSA WildandStormy ($10B)", "Prime O&M (Leidos, GDIT, Peraton, CACI, SAIC, BAH)"],
+      "ops_constraints": "Air-gapped networks (AWS Secret/TS, Azure Gov Secret/TS, Google GDC Hosted, Oracle ONSRs), zero remote/offshore hands, no personal devices, two-person integrity/escorts. Cleared DCTs earn +7.8-7.9% base + cleared bonuses (up to $142.3k for TS/SCI+Poly)."
+    }
+  }
+}

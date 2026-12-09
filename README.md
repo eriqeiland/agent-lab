@@ -40,8 +40,8 @@ Each lab produces **runnable code + offline tests + a 1-page ADR** in `docs/adr/
 |---|---|---|---|
 | 1 | [`labs/01-single-agent-tools`](labs/01-single-agent-tools/) | Single ADK agent + 3 narrow, typed tools (`study_buddy`) | Ready (22 tests) |
 | 2 | [`labs/02-workflow-agents`](labs/02-workflow-agents/) | `SequentialAgent` + `LoopAgent` (`arch_review_pipeline`) | Ready (4 tests) |
-| 3 | `labs/03-multi-agent-coordinator` | Coordinator + specialists, handoffs, Cloud Trace | Next |
-| 4 | `labs/04-mcp-tools` | Custom MCP server shared by Antigravity and ADK | Planned |
+| 3 | [`labs/03-multi-agent-coordinator`](labs/03-multi-agent-coordinator/) | Coordinator + 3 DCT market specialists (`dct_market_advisor`) | Ready (12 tests) |
+| 4 | [`labs/04-mcp-tools`](labs/04-mcp-tools/) | Google Developer Knowledge MCP (`docs_architect`) | Ready (3 tests) |
 | 5 | `labs/05-memory-and-rag` | Session state, long-term memory, Vertex AI RAG / BigQuery | Planned |
 | 6 | `labs/06-evals-and-ci` | ADK `evalset`, trajectory checks, CI regression gate | Planned |
 | 7 | `labs/07-deploy-and-a2a` | Agent Runtime vs. Cloud Run, A2A Agent Cards, private auth | Planned |
