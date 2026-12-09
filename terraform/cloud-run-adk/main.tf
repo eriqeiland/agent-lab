@@ -5,16 +5,20 @@ resource "google_service_account" "runtime" {
   display_name = "Runtime SA for ${var.service_name} (least privilege)"
 }
 
-# Internal-only Cloud Run v2 service (ADR-003 / WBS T-4.2)
-# - Private ingress only (behind Internal ALB + IAP + Cloud Armor; blocks direct *.run.app)
-# - ALL_TRAFFIC routed via Direct VPC egress (zero public internet egress under PGA)
-# - Dedicated runtime SA, regional CMEK, and hard max_instance_count cost cap
+locals {
+  use_vpc = var.vpc_network != "" && var.vpc_subnetwork != ""
+}
+
+# Cloud Run v2 service supporting two cost profiles:
+#   - Lean mode (default, ~$0 idle): private via IAM auth, Google-managed encryption, scale to zero.
+#   - Regulated mode (opt-in): set vpc_network/vpc_subnetwork + regional_cmek_key_id for
+#     internal-ALB-only ingress, ALL_TRAFFIC Direct VPC egress, and CMEK.
 resource "google_cloud_run_v2_service" "agent" {
   project  = var.project_id
   name     = var.service_name
   location = var.region
-  ingress  = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
-  # Optional hardening: also disable *.run.app default URL via google-beta or `gcloud run services update --no-default-url`.
+  ingress  = local.use_vpc ? "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER" : "INGRESS_TRAFFIC_ALL"
+  # Optional hardening: disable *.run.app default URL via google-beta or `gcloud run services update --no-default-url`.
 
   template {
     service_account = google_service_account.runtime.email
@@ -25,11 +29,14 @@ resource "google_cloud_run_v2_service" "agent" {
       max_instance_count = var.max_instance_count
     }
 
-    vpc_access {
-      egress = "ALL_TRAFFIC"
-      network_interfaces {
-        network    = var.vpc_network
-        subnetwork = var.vpc_subnetwork
+    dynamic "vpc_access" {
+      for_each = local.use_vpc ? [1] : []
+      content {
+        egress = "ALL_TRAFFIC"
+        network_interfaces {
+          network    = var.vpc_network
+          subnetwork = var.vpc_subnetwork
+        }
       }
     }
 

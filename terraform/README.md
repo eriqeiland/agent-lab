@@ -1,26 +1,16 @@
-# Zone-0 Terraform Skeletons (ADR-003 / State-Agency FedRAMP Moderate)
+# Zone-0 Terraform Skeletons (Lean Default + Regulated Opt-In)
 
-These modules implement the **GA, FedRAMP High–inherited** architecture in
-`docs/adr/003-state-agency-fedramp-architecture.md` with **zero real IDs or secrets**.
+One Terraform codebase supporting **two cost profiles** via variables — no Assured
+Workloads required by default:
 
-## Two-Zone Handoff
-- **Zone 0 (TPgM + Coding Agent):** Authors modules, runs `terraform fmt -check` and
-  `terraform validate` (no cloud creds) in CI, and opens Pull Requests.
-- **Zone 1 (Engineer 1 & Engineer 2):** Reviews PRs, configures a CMEK-encrypted GCS
-  remote state backend inside the Assured Workloads folder, supplies real `*.tfvars`
-  (never committed), and applies via Cloud Build (`DRY_RUN=0`).
+| Profile | Est. Idle Cost | Variables to Set |
+|---|---|---|
+| **Lean Landing Zone (Default)** | **~$0–$5/month** | `project_id`, `billing_account`, `monthly_budget_usd = 20` (Google-managed encryption, Cloud Run `min=0`, private via IAM, BigQuery/Firestore free tier) |
+| **Regulated State Agency (Opt-In, ADR-003)** | Enterprise budget | Add `folder_id` (normal or Assured Workloads folder), `regional_cmek_key_id`, `vpc_network`, and `vpc_subnetwork` |
 
 ## Modules
 | Module | Owner (Zone 1 Sign-Off) | What It Provisions |
 |---|---|---|
-| [`landing-zone/`](landing-zone/) | Security Eng + Platform Eng | Folder-level v2 Org Policies (US-only locations, no SA keys, no Search grounding, `mapsgrounding` denylist) + Billing Budget Alert (50/90/100%) |
-| [`kms/`](kms/) | Security Eng | Two-tier Cloud KMS CMEK (`locations/us` for Gemini Enterprise/GCS/BQ + single-region keyring for Vertex AI/Cloud SQL/Cloud Run/AR, 90-day rotation) |
-| [`cloud-run-adk/`](cloud-run-adk/) | Platform Eng | Internal-only Cloud Run v2 ADK/MCP service, dedicated least-privilege runtime SA, Direct VPC egress (`ALL_TRAFFIC`), Secret Manager mount, max-instances cap |
-
-## Offline validation (Zone 0, \$0)
-```bash
-terraform fmt -check -recursive terraform/
-for m in terraform/landing-zone terraform/kms terraform/cloud-run-adk; do
-  (cd "$m" && terraform init -backend=false && terraform validate)
-done
-```
+| [`landing-zone/`](landing-zone/) | Security Eng + Platform Eng | Billing Budget Alert (\$20 default, 50/90/100%) + optional folder-level v2 Org Policies (free) |
+| [`kms/`](kms/) | Security Eng | Optional two-tier Cloud KMS CMEK (`locations/us` + single-region keyring, 90-day rotation) |
+| [`cloud-run-adk/`](cloud-run-adk/) | Platform Eng | Scale-to-zero Cloud Run v2 ADK/MCP service, dedicated runtime SA, optional CMEK & Direct VPC egress |

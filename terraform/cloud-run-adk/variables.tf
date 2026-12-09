@@ -1,10 +1,10 @@
 variable "project_id" {
-  description = "Runtime GCP project ID inside the Assured Workloads folder."
+  description = "Runtime GCP project ID."
   type        = string
 }
 
 variable "region" {
-  description = "US region matching the regional CMEK key and VPC subnet."
+  description = "US region for Cloud Run (matches regional CMEK / VPC subnet when enabled)."
   type        = string
   default     = "us-central1"
 }
@@ -20,24 +20,27 @@ variable "image_uri" {
 }
 
 variable "vpc_network" {
-  description = "Shared VPC network self-link or name for Direct VPC egress."
+  description = "Optional Shared VPC network for Direct VPC egress. Leave empty for lean mode ($0 idle)."
   type        = string
+  default     = ""
 }
 
 variable "vpc_subnetwork" {
-  description = "Private subnet self-link or name for Direct VPC egress."
+  description = "Optional private subnet for Direct VPC egress. Leave empty for lean mode ($0 idle)."
   type        = string
+  default     = ""
 }
 
 variable "regional_cmek_key_id" {
-  description = "Regional Cloud KMS CryptoKey ID for encrypting container/volume data."
+  description = "Optional regional Cloud KMS CryptoKey ID. Leave null for Google-managed encryption ($0)."
   type        = string
+  default     = null
 }
 
 variable "max_instance_count" {
   description = "Hard scaling cap (cost guardrail)."
   type        = number
-  default     = 5
+  default     = 2
 }
 
 variable "mcp_internal_url" {

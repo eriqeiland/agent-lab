@@ -1,5 +1,6 @@
 # Synthetic Zone-0 example values. Copy to terraform.tfvars in Zone 1 only (git-ignored).
-folder_id          = "123456789012"
+# Leave folder_id empty for a lean single-project landing zone (~$0-$5/mo idle, no Assured Workloads).
+folder_id          = ""
 project_id         = "cascadia-agent-dev"
 billing_account    = "000000-000000-000000"
-monthly_budget_usd = 500
+monthly_budget_usd = 20

@@ -1,10 +1,11 @@
 variable "folder_id" {
-  description = "Numeric Assured Workloads folder ID (without 'folders/' prefix)."
+  description = "Optional numeric GCP folder ID (without 'folders/' prefix) for folder-level Org Policies. Leave empty for a lean single-project landing zone ($0 idle)."
   type        = string
+  default     = ""
 }
 
 variable "project_id" {
-  description = "Target Google Cloud project ID inside the Assured Workloads folder."
+  description = "Target Google Cloud project ID."
   type        = string
 }
 
@@ -16,11 +17,11 @@ variable "billing_account" {
 variable "monthly_budget_usd" {
   description = "Monthly budget threshold in USD (alerts at 50%, 90%, 100%)."
   type        = number
-  default     = 500
+  default     = 20
 }
 
 variable "allowed_locations" {
-  description = "Allowed GCP resource locations (US-only for FedRAMP Moderate / High)."
+  description = "Allowed GCP resource locations when folder_id is set (US-only for FedRAMP Moderate / High)."
   type        = list(string)
   default     = ["in:us-locations"]
 }
