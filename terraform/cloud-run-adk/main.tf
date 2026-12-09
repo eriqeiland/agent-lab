@@ -10,11 +10,11 @@ resource "google_service_account" "runtime" {
 # - ALL_TRAFFIC routed via Direct VPC egress (zero public internet egress under PGA)
 # - Dedicated runtime SA, regional CMEK, and hard max_instance_count cost cap
 resource "google_cloud_run_v2_service" "agent" {
-  project              = var.project_id
-  name                 = var.service_name
-  location             = var.region
-  ingress              = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
-  default_uri_disabled = true
+  project  = var.project_id
+  name     = var.service_name
+  location = var.region
+  ingress  = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+  # Optional hardening: also disable *.run.app default URL via google-beta or `gcloud run services update --no-default-url`.
 
   template {
     service_account = google_service_account.runtime.email
