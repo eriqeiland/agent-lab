@@ -1,0 +1,12 @@
+.git
+.github
+.agents
+.pytest_cache
+__pycache__
+*.pyc
+.adk
+docs
+scripts
+terraform
+config
+*.md
