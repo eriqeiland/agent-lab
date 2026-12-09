@@ -1,0 +1,5 @@
+# Synthetic Zone-0 example values. Copy to terraform.tfvars in Zone 1 only (git-ignored).
+folder_id          = "123456789012"
+project_id         = "cascadia-agent-dev"
+billing_account    = "000000-000000-000000"
+monthly_budget_usd = 500

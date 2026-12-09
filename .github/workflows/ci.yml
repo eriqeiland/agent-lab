@@ -24,3 +24,19 @@ jobs:
         run: shellcheck -x scripts/*.sh
       - name: Dry run (no cloud access)
         run: LAB_PROJECT_ID=ci-lab GCP_BILLING_ACCOUNT=000000-000000-000000 DRY_RUN=1 bash -c 'for s in scripts/0*.sh; do bash "$s"; done'
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Terraform fmt check
+        run: terraform fmt -check -recursive terraform/
+      - name: Terraform validate (all Zone-0 modules)
+        run: |
+          for m in terraform/landing-zone terraform/kms terraform/cloud-run-adk; do
+            echo "=== Validating $m ==="
+            (cd "$m" && terraform init -backend=false -input=false && terraform validate)
+          done
