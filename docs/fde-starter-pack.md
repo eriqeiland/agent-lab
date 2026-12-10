@@ -67,7 +67,7 @@ adk eval labs/03-multi-agent-coordinator/dct_market_advisor \
   --print_detailed_results               # Expect: 4/4 PASSED (1.0 / 1.0)
 
 # 3. Private Cloud Run UI check
-URL="https://agent-lab-ui-669989536386.us-central1.run.app"
+URL="https://<SERVICE>-<PROJECT_NUMBER>.us-central1.run.app"
 curl -s -o /dev/null -w "Unauth HTTP %{http_code}\n" "$URL/list-apps"   # Expect: 403 (or 302 w/ IAP)
 TOKEN=$(gcloud auth print-identity-token)
 curl -s -H "Authorization: Bearer $TOKEN" "$URL/list-apps"              # Expect: 3 agents

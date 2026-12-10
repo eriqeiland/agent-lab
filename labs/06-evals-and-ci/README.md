@@ -31,12 +31,12 @@ adk eval labs/03-multi-agent-coordinator/dct_market_advisor \
   --num_runs 2 --print_detailed_results
 ```
 
-## 3. Persist eval results to GCP (Cloud Storage on `antigrav-homelab`)
+## 3. Persist eval results to GCP (Cloud Storage)
 ```bash
 # Store ADK eval history directly in a GCS bucket on your GCP project:
 adk eval labs/03-multi-agent-coordinator/dct_market_advisor \
   labs/06-evals-and-ci/dct_evalset.evalset.json \
   --config_file_path labs/06-evals-and-ci/eval_config.json \
-  --eval_storage_uri gs://antigrav-homelab-agent-evals \
+  --eval_storage_uri gs://<PROJECT_ID>-agent-evals \
   --print_detailed_results
 ```
