@@ -31,3 +31,4 @@ Real failures encountered in this repo and permanently encoded here so agents ne
 - **Model Armor >4 MB silent skip:** Always fail closed before calling Model Armor if payload exceeds 4 MB (see ADR-003).
 - **`adk web --logo-text` crash:** ADK raises `ValueError` unless `--logo-image-url` is also supplied; omit `--logo-text` (or pass both) and install `google-adk[otel]` in the container image for `--otel_to_cloud`.
 - **Unified UI agent folder naming:** Never name wrapper folders under `app/agents/` identically to packages under `labs/` (causes `sys.modules` shadowing); prefix wrappers (`lab1_study_buddy`, `lab3_dct_market_advisor`, `lab8_guarded_dct_advisor`).
+- **`adk eval` missing eval extras:** Base `google-adk` omits eval dependencies; pin `google-adk[eval]==2.16.0` in `requirements.txt`.

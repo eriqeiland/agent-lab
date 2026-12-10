@@ -24,7 +24,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import re, subprocess, sys
-          MIN_TESTS = 50
+          MIN_TESTS = 55
           out = subprocess.check_output(["pytest", "--collect-only", "-q"], text=True)
           m = re.search(r"(\d+)\s+tests?\s+collected", out)
           count = int(m.group(1)) if m else 0
