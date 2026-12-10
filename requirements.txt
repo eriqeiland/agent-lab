@@ -1,4 +1,4 @@
 # Pinned versions (Harness Layer 2: GUARD — prevents silent drift & slop-squatting)
-google-adk==2.16.0
+google-adk[eval]==2.16.0
 pytest==9.2.0
 mcp==2.3.0
