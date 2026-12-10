@@ -1,11 +1,13 @@
 # Agentic Architecture Lab
 
-A hands-on lab for going deep on **agentic architecture and leading practices** on
-Google Cloud — built around the **Google Cloud Certified — Professional Agentic
-Architect (PAA)** exam.
+[![CI](https://github.com/eriqeiland/agent-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/eriqeiland/agent-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Gear:** MacBook (local) + Antigravity workspace (dev, tests, CI) + Google Cloud
-project `agent-lab` (cloud, \$20/month budget alert, dry run by default).
+A production-oriented reference repository for **Agentic Platform Engineering, Forward Deployed Engineering (FDE), and Google Cloud ADK** — implementing all 4 layers of Google Cloud's **Harness Engineering** blueprint (**Learn → Guard → Review → Score**) alongside the **Google Cloud Certified — Professional Agentic Architect (PAA)** exam.
+
+> **Highlights:** 6 runnable ADK labs · 57 automated offline unit/red-team/schema tests · 4/4 live `adk eval` (Trajectory + LLM-as-a-Judge) · Unified private ADK Web UI (`Dockerfile` + Cloud Run IAP) · 7 ADRs (`docs/adr/`) · Lean-to-Regulated Terraform (`terraform/`) · 5-day [FDE Starter Pack](docs/fde-starter-pack.md).
+
+**Environment:** Local CLI + Antigravity workspace (dev, tests, CI) + private Google Cloud project (\$20/month budget alert, dry run by default).
 
 ---
 

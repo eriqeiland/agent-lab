@@ -38,4 +38,4 @@ Connect ADK agents to Google's official **Developer Knowledge MCP server**
 - **Trade-offs / risks:** Remote network dependency + per-project quota (instruction
   includes 429 fallback from `answer_query` to `search_documents` + `get_documents`).
 - **How we verify it:** Offline tests in `labs/04-mcp-tools/tests/test_mcp_agent.py` +
-  live `adk run docs_architect` against `antigrav-homelab`.
+  live `adk run docs_architect` against `<PROJECT_ID>`.

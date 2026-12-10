@@ -35,25 +35,25 @@ When adding a lab to the unified `agent-lab-ui` container:
 5. **Private Cloud Run deploy (deployer SA):**
    ```bash
    gcloud run deploy agent-lab-ui \
-     --source . --project=antigrav-homelab --region=us-central1 --port=8080 \
+     --source . --project=<PROJECT_ID> --region=us-central1 --port=8080 \
      --no-allow-unauthenticated \
-     --service-account=agent-lab-runtime@antigrav-homelab.iam.gserviceaccount.com \
+     --service-account=agent-lab-runtime@<PROJECT_ID>.iam.gserviceaccount.com \
      --max-instances=2 --memory=1Gi \
      --set-secrets=GOOGLE_API_KEY=google-api-key:latest \
-     --set-env-vars=GOOGLE_GENAI_USE_VERTEXAI=FALSE,GOOGLE_CLOUD_PROJECT=antigrav-homelab,GOOGLE_CLOUD_LOCATION=us-central1
+     --set-env-vars=GOOGLE_GENAI_USE_VERTEXAI=FALSE,GOOGLE_CLOUD_PROJECT=<PROJECT_ID>,GOOGLE_CLOUD_LOCATION=us-central1
    ```
-6. **Least-privilege Owner step (IAP or Cloud Shell proxy):** The deployer SA (`make-it-yours-ops`) intentionally lacks `run.services.setIamPolicy`. The human project Owner enables direct browser sign-in via native Cloud Run IAP (no Load Balancer needed):
+6. **Least-privilege Owner step (IAP or Cloud Shell proxy):** The deployer SA (`<DEPLOYER_SA>`) intentionally lacks `run.services.setIamPolicy`. The human project Owner enables direct browser sign-in via native Cloud Run IAP (no Load Balancer needed):
    ```bash
-   gcloud services enable iap.googleapis.com --project=antigrav-homelab
-   gcloud run services update agent-lab-ui --region=us-central1 --project=antigrav-homelab --iap
+   gcloud services enable iap.googleapis.com --project=<PROJECT_ID>
+   gcloud run services update agent-lab-ui --region=us-central1 --project=<PROJECT_ID> --iap
    gcloud iap web add-iam-policy-binding \
      --resource-type=cloud-run --region=us-central1 --service=agent-lab-ui \
-     --project=antigrav-homelab \
-     --member="domain:eriqeiland.com" --role="roles/iap.httpsResourceAccessor"
+     --project=<PROJECT_ID> \
+     --member="domain:<ORG_DOMAIN>" --role="roles/iap.httpsResourceAccessor"
    ```
    Or access privately without IAP using Cloud Shell:
    ```bash
-   gcloud run services proxy agent-lab-ui --region=us-central1 --project=antigrav-homelab --port=8080
+   gcloud run services proxy agent-lab-ui --region=us-central1 --project=<PROJECT_ID> --port=8080
    # Then click Cloud Shell Web Preview -> Preview on port 8080
    ```
 
