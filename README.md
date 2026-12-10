@@ -47,7 +47,7 @@ Each lab produces **runnable code + offline tests + a 1-page ADR** in `docs/adr/
 | 7 | `labs/07-deploy-and-a2a` | Agent Runtime vs. Cloud Run, A2A Agent Cards, private auth | Planned |
 | 8 | [`labs/08-security-governance`](labs/08-security-governance/) | ADK runtime guardrails (`before_model`, `before_tool`, `after_model`), HITL gate, Model Armor seam (`guarded_dct_advisor`) | Ready (11 tests) |
 
-> **Harness Engineering:** See [`AGENTS.md`](AGENTS.md) (context map & failure memory), [`.agents/skills/adk-lab-builder/SKILL.md`](.agents/skills/adk-lab-builder/SKILL.md), and [`docs/adr/006-agent-security-harness.md`](docs/adr/006-agent-security-harness.md).
+> **Harness Engineering & FDE Kit:** See [`AGENTS.md`](AGENTS.md) (context map & failure memory), [`.agents/skills/adk-lab-builder/SKILL.md`](.agents/skills/adk-lab-builder/SKILL.md), [`docs/adr/006-agent-security-harness.md`](docs/adr/006-agent-security-harness.md), and [`docs/fde-starter-pack.md`](docs/fde-starter-pack.md) (5-day FDE playbook & executive narrative).
 
 ---
 
