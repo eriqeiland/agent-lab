@@ -639,7 +639,7 @@
     .wrap { padding-left: max(28px, env(safe-area-inset-left)); padding-right: max(28px, env(safe-area-inset-right)); }
     h1 { font-size: clamp(2rem, 7vw + 0.5rem, 3.6rem); }
     h2 { font-size: clamp(1.5rem, 4vw + 0.6rem, 2.2rem); }
-    .harness-tabs { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .harness-tabs { overflow-y: hidden; scrollbar-width: thin; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
     .harness-tab { scroll-snap-align: start; }
     .code-box pre, .table-wrap { max-width: 100%; }
     img, svg { max-width: 100%; }
