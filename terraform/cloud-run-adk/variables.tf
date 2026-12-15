@@ -48,3 +48,20 @@ variable "mcp_internal_url" {
   type        = string
   default     = ""
 }
+
+variable "secret_id" {
+  description = "Optional Secret Manager secret ID granted least-privilege secretAccessor to the runtime SA."
+  type        = string
+  default     = ""
+}
+
+variable "invoker_members" {
+  description = "Explicit IAM members granted roles/run.invoker (never allUsers)."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = !contains(var.invoker_members, "allUsers") && !contains(var.invoker_members, "allAuthenticatedUsers")
+    error_message = "Public Cloud Run access (allUsers / allAuthenticatedUsers) is prohibited."
+  }
+}

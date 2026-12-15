@@ -11,6 +11,7 @@ Demonstrates deterministic control flow (PAA Section 3):
 import os
 
 from google.adk.agents import Agent, LoopAgent, SequentialAgent
+from pydantic import BaseModel, Field
 
 from .tools import PAA_RUBRIC, approve_design
 
@@ -18,20 +19,33 @@ MODEL = os.getenv("LAB2_MODEL", "gemini-3.5-flash-lite")
 
 _RUBRIC_BULLETS = "\n".join(f"- {item}" for item in PAA_RUBRIC)
 
+
+class ArchitectureBrief(BaseModel):
+    """Bounded intake schema isolating untrusted user text before drafting (Audit F1.2)."""
+
+    goal_and_users: str = Field(..., max_length=200)
+    tools_and_sources: str = Field(..., max_length=200)
+    sensitive_actions: str = Field(..., max_length=200)
+    traffic_and_latency: str = Field(..., max_length=150)
+    budget_and_constraints: str = Field(..., max_length=150)
+
+
 researcher = Agent(
     name="requirements_researcher",
     model=MODEL,
     description="Extracts requirements, constraints, and risks into a structured brief.",
     instruction="""You are a Google Cloud Professional Agentic Architect doing intake.
-Turn the user's request into a crisp 5-bullet architecture brief:
+Turn the user's request into a crisp structured architecture brief covering:
 - Goal & users
 - Tools / data sources (MCP, RAG, or APIs)
 - Sensitive actions or data (PII, money, external writes)
 - Traffic & latency profile
 - Budget & operational constraints
 
-Keep it under 150 words. Do not propose a full design yet.
+Keep each field concise. Do not propose a full design yet.
 """,
+    tools=[],
+    output_schema=ArchitectureBrief,
     output_key="architecture_brief",
 )
 
