@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a120d" />
   <title>Eriq Eiland | Agentic Platform &amp; Forward Deployed Engineering</title>
   <meta name="description" content="Portfolio and field notes by Eriq Eiland: production AI agent harnesses, LLM-as-a-Judge evaluations, runtime security guardrails, and 5-day Forward Deployed Engineering on Google Cloud." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -632,13 +633,58 @@
 
     footer a:hover { color: var(--ink); }
 
+    .nav-toggle { display: none; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-wrap: break-word; }
+    .wrap { padding-left: max(28px, env(safe-area-inset-left)); padding-right: max(28px, env(safe-area-inset-right)); }
+    h1 { font-size: clamp(2rem, 7vw + 0.5rem, 3.6rem); }
+    h2 { font-size: clamp(1.5rem, 4vw + 0.6rem, 2.2rem); }
+    .harness-tabs { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .harness-tab { scroll-snap-align: start; }
+    .code-box pre, .table-wrap { max-width: 100%; }
+    img, svg { max-width: 100%; }
+
+    @media (max-width: 1024px) {
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 780px) {
+      .wrap { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+      .nav-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px; padding: 0 12px;
+        background: var(--surface-subtle); border: 1px solid var(--rule-strong);
+        border-radius: 8px; cursor: pointer; color: var(--ink);
+      }
+      .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after {
+        display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; position: relative;
+      }
+      .nav-toggle .bars::before, .nav-toggle .bars::after { content: ""; position: absolute; left: 0; }
+      .nav-toggle .bars::before { top: -6px; }
+      .nav-toggle .bars::after { top: 6px; }
+      .nav-bar { flex-wrap: wrap; }
+      .js nav { display: none; }
+      .js nav.open { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 4px; padding: 8px 0 16px; }
+      .js nav.open a { min-height: 48px; font-size: 16px; padding: 0 14px; }
+      .js nav.open .nav-cta { justify-content: center; margin-top: 6px; }
+      nav { width: 100%; }
       .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .metric { border-left: none; padding-left: 0; }
       .work-grid, .essay-list { grid-template-columns: 1fr; }
-      .essay-feature, .harness-panel { padding: 24px; }
-      .hero { padding: 52px 0 40px; }
-      section { padding: 48px 0; }
+      .essay-feature, .harness-panel { padding: 20px; }
+      .hero { padding: 44px 0 36px; }
+      section { padding: 44px 0; }
+      .diagram-frame { padding: 14px; }
+      .diagram-frame svg { min-width: 640px; }
+      .btn { width: 100%; justify-content: center; }
+      .code-box { padding-right: 22px; padding-top: 56px; font-size: 12.5px; }
+      .code-box .copy-btn { top: 8px; right: 8px; }
+      footer { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-bar { grid-template-columns: 1fr; }
+      .harness-tab { padding: 12px 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -658,7 +704,8 @@
   <header>
     <div class="wrap nav-bar">
       <a href="#main-content" class="brand">Eriq Eiland</a>
-      <nav aria-label="Primary navigation">
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+      <nav id="primary-nav" aria-label="Primary navigation">
         <a href="#architecture">Architecture</a>
         <a href="#essays">Essays</a>
         <a href="#harness">Harness</a>
@@ -1083,6 +1130,16 @@ adk eval labs/03-multi-agent-coordinator/dct_market_advisor \
         }
       });
     });
+
+    (function () {
+      document.documentElement.classList.add("js");
+      const t = document.getElementById("nav-toggle"), n = document.getElementById("primary-nav");
+      const set = (o) => { n.classList.toggle("open", o); t.setAttribute("aria-expanded", String(o)); };
+      t.addEventListener("click", () => set(!n.classList.contains("open")));
+      n.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && n.classList.contains("open")) { set(false); t.focus(); } });
+      window.matchMedia("(min-width: 781px)").addEventListener("change", () => set(false));
+    })();
   </script>
 </body>
 </html>
