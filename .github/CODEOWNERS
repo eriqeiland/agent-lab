@@ -1,0 +1,9 @@
+# Independent Review Ownership (Phase 5 Sustain: Tech Lead + SME Lead co-ownership).
+# Replace or append your team's SME Lead GitHub handle as you onboard additional developers.
+
+/.agents/skills/ @eriqeiland
+/labs/06-evals-and-ci/*.evalset.json @eriqeiland
+/labs/06-evals-and-ci/eval_config.json @eriqeiland
+/labs/08-security-governance/ @eriqeiland
+/scripts/agentic_security_scan.py @eriqeiland
+/terraform/ @eriqeiland
