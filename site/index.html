@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a120d" />
+  <title>Eriq Eiland | Agentic Platform &amp; Forward Deployed Engineering</title>
+  <meta name="description" content="Portfolio and field notes by Eriq Eiland: production AI agent harnesses, LLM-as-a-Judge evaluations, runtime security guardrails, and 5-day Forward Deployed Engineering on Google Cloud." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Questrial&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1a120d;
+      --surface: #241913;
+      --surface-subtle: #31231b;
+      /* High-contrast warm cream ink on Dark Chocolate (>= 9.8:1 everywhere) */
+      --ink: #faf6f0;
+      --ink-muted: #e5dbd0;
+      --ink-subtle: #d2c3b4;
+      --rule: #4d392d;
+      --rule-strong: #735847;
+      /* Crisp Mint accent (~10.5:1 on Dark Chocolate) */
+      --accent: #5ee3ad;
+      --accent-hover: #86f0c5;
+      --accent-ink: #16100b;
+      --accent-soft: #153528;
+      --ok: #7ef0c2;
+      --ok-soft: #153528;
+      --code-bg: #120c09;
+      --code-ink: #f3faf6;
+      --radius: 8px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --display: "Questrial", "Avenir Next", "Avenir", "Plus Jakarta Sans", sans-serif;
+      --sans: "Avenir Next", "Avenir", "Proxima Nova", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max: 920px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Screen-reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip to main content link */
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 100;
+      padding: 12px 18px;
+      background: var(--ink);
+      color: var(--surface);
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* High-contrast visible keyboard focus ring */
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(26, 18, 13, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--display);
+      font-size: 21px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .nav-cta {
+      padding: 0 16px;
+      background: var(--accent);
+      color: var(--accent-ink) !important;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover) !important;
+      color: var(--accent-ink) !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 56px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 16px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(38px, 5.4vw, 56px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 22px;
+      max-width: 19ch;
+    }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin: 0 0 32px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 52px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Clean Hairline Metric Strip */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      padding-top: 24px;
+      gap: 16px;
+    }
+
+    .metric {
+      padding-left: 16px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .metric:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .metric-val {
+      font-family: var(--display);
+      font-size: 28px;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-lbl {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head { margin-bottom: 32px; }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.4vw, 36px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* System Flow Diagram */
+    .diagram-frame {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    /* Featured Essay */
+    .essay-feature {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .essay-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .essay-feature h3 {
+      font-family: var(--display);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+
+    .essay-body p {
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+      max-width: 66ch;
+    }
+
+    .essay-expanded {
+      display: none;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .essay-expanded.open { display: block; }
+
+    .table-wrap { overflow-x: auto; }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    .score-table th,
+    .score-table td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .score-table th {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+    }
+
+    .pass-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .essay-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .essay-item {
+      padding: 20px 0 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .essay-item-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin-bottom: 8px;
+    }
+
+    .essay-item h3 {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    .essay-item p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Segmented Underline Harness Tabs (WAI-ARIA APG) */
+    .harness-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .harness-tab {
+      position: relative;
+      min-height: 48px;
+      padding: 12px 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .harness-tab:hover { color: var(--ink); }
+    .harness-tab.active { color: var(--accent); font-weight: 600; }
+
+    .harness-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .harness-tab .tab-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+
+    .harness-panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .harness-panel h3 {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0 0 8px;
+    }
+
+    .harness-panel p {
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+      max-width: 66ch;
+    }
+
+    .file-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      padding: 0 12px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .file-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Work Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 26px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--ink);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .work-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .work-card h3 {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 8px;
+    }
+
+    .work-card p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    .work-link {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Code Block / STR */
+    .code-box {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      padding-right: 92px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-box pre { margin: 0; white-space: pre; }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      min-height: 44px;
+      min-width: 64px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid hsla(0, 0%, 100%, 0.35);
+      background: hsla(0, 0%, 100%, 0.12);
+      color: var(--code-ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover { background: hsla(0, 0%, 100%, 0.24); }
+
+    footer {
+      padding: 40px 0 56px;
+      font-size: 14px;
+      color: var(--ink-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 6px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer a:hover { color: var(--ink); }
+
+    .nav-toggle { display: none; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-wrap: break-word; }
+    .wrap { padding-left: max(28px, env(safe-area-inset-left)); padding-right: max(28px, env(safe-area-inset-right)); }
+    h1 { font-size: clamp(2rem, 7vw + 0.5rem, 3.6rem); }
+    h2 { font-size: clamp(1.5rem, 4vw + 0.6rem, 2.2rem); }
+    .harness-tabs { overflow-y: hidden; scrollbar-width: thin; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+    .harness-tab { scroll-snap-align: start; }
+    .code-box pre, .table-wrap { max-width: 100%; }
+    img, svg { max-width: 100%; }
+
+    @media (max-width: 1024px) {
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 780px) {
+      .wrap { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+      .nav-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px; padding: 0 12px;
+        background: var(--surface-subtle); border: 1px solid var(--rule-strong);
+        border-radius: 8px; cursor: pointer; color: var(--ink);
+      }
+      .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after {
+        display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; position: relative;
+      }
+      .nav-toggle .bars::before, .nav-toggle .bars::after { content: ""; position: absolute; left: 0; }
+      .nav-toggle .bars::before { top: -6px; }
+      .nav-toggle .bars::after { top: 6px; }
+      .nav-bar { flex-wrap: wrap; }
+      .js nav { display: none; }
+      .js nav.open { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 4px; padding: 8px 0 16px; }
+      .js nav.open a { min-height: 48px; font-size: 16px; padding: 0 14px; }
+      .js nav.open .nav-cta { justify-content: center; margin-top: 6px; }
+      nav { width: 100%; }
+      .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric { border-left: none; padding-left: 0; }
+      .work-grid, .essay-list { grid-template-columns: 1fr; }
+      .essay-feature, .harness-panel { padding: 20px; }
+      .hero { padding: 44px 0 36px; }
+      section { padding: 44px 0; }
+      .diagram-frame { padding: 14px; }
+      .diagram-frame svg { min-width: 640px; }
+      .btn { width: 100%; justify-content: center; }
+      .code-box { padding-right: 22px; padding-top: 56px; font-size: 12.5px; }
+      .code-box .copy-btn { top: 8px; right: 8px; }
+      footer { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-bar { grid-template-columns: 1fr; }
+      .harness-tab { padding: 12px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .btn:hover, .work-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <header>
+    <div class="wrap nav-bar">
+      <a href="#main-content" class="brand">Eriq Eiland</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#essays">Essays</a>
+        <a href="#harness">Harness</a>
+        <a href="#work">Work</a>
+        <a href="#verify">Verify</a>
+        <a class="nav-cta" href="https://github.com/eriqeiland/agent-lab" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="eyebrow">Product, Program &amp; Forward Deployed AI Engineering</p>
+      <h1 id="hero-heading">Building AI agent systems you can trust in production.</h1>
+      <p class="lead">
+        I work at the intersection of AI product management, technical program delivery, and hands-on Google Cloud architecture.
+        Every workflow here ships with automated evaluations, runtime security guardrails, architecture decision records, and exact commands anyone can run to verify the results.
+      </p>
+      <div class="actions">
+        <a id="cta-github" class="btn btn-primary" href="https://github.com/eriqeiland/agent-lab" target="_blank" rel="noopener">Explore eriqeiland/agent-lab <span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in new tab)</span></a>
+        <a id="cta-issue1" class="btn btn-secondary" href="#essays">Read Issue #1 (16% Eval Story)</a>
+      </div>
+
+      <div class="metrics-bar" aria-label="Verified repository metrics">
+        <div class="metric">
+          <div class="metric-val">6</div>
+          <div class="metric-lbl">Runnable ADK labs</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">65</div>
+          <div class="metric-lbl">Automated CI tests</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">4 / 4</div>
+          <div class="metric-lbl">Live evals (1.0 / 1.0)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">8</div>
+          <div class="metric-lbl">Architecture ADRs</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0</div>
+          <div class="metric-lbl">Security scan findings</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inline Architecture Diagram -->
+    <section id="architecture" aria-labelledby="arch-heading">
+      <div class="section-head">
+        <h2 id="arch-heading">How the System Works</h2>
+        <p class="section-sub">Every user request passes through deterministic guardrails, specialist routing, and dual automated graders.</p>
+      </div>
+
+      <div class="diagram-frame">
+        <svg viewBox="0 0 860 190" width="100%" role="img" aria-labelledby="svg-title svg-desc">
+          <title id="svg-title">4-Stage Agent Harness Flow</title>
+          <desc id="svg-desc">Flow diagram showing Step 1 Input Guard with before_model and Model Armor, feeding Step 2 dct_coordinator with zero tools, branching to three specialist agents (economics_analyst, commercial_strategist, pubsec_advisor), and finishing at Step 4 Guard and Score with HITL, taint tracking, redaction, 1.0 trajectory score, and 1.0 LLM Judge score.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#b8a290" />
+            </marker>
+          </defs>
+
+          <rect x="10" y="54" width="150" height="82" rx="8" fill="#31231b" stroke="#735847" stroke-width="1.4" />
+          <text x="85" y="84" text-anchor="middle" font-family="Questrial, sans-serif" font-size="14" fill="#faf6f0">1. Input Guard</text>
+          <text x="85" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e5dbd0">before_model</text>
+          <text x="85" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e5dbd0">Model Armor</text>
+
+          <line x1="160" y1="95" x2="196" y2="95" stroke="#b8a290" stroke-width="1.5" marker-end="url(#arrow)" />
+
+          <rect x="200" y="54" width="155" height="82" rx="8" fill="#153528" stroke="#5ee3ad" stroke-width="1.5" />
+          <text x="277" y="84" text-anchor="middle" font-family="Questrial, sans-serif" font-size="14" fill="#faf6f0">2. Coordinator</text>
+          <text x="277" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#7ef0c2">dct_coordinator</text>
+          <text x="277" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e5dbd0">0 tools (router)</text>
+
+          <path d="M 355 95 C 378 95, 378 36, 404 36" fill="none" stroke="#b8a290" stroke-width="1.4" marker-end="url(#arrow)" />
+          <line x1="355" y1="95" x2="404" y2="95" stroke="#b8a290" stroke-width="1.4" marker-end="url(#arrow)" />
+          <path d="M 355 95 C 378 95, 378 154, 404 154" fill="none" stroke="#b8a290" stroke-width="1.4" marker-end="url(#arrow)" />
+
+          <rect x="408" y="14" width="196" height="44" rx="7" fill="#31231b" stroke="#735847" stroke-width="1.3" />
+          <text x="506" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#faf6f0">economics_analyst</text>
+
+          <rect x="408" y="73" width="196" height="44" rx="7" fill="#31231b" stroke="#735847" stroke-width="1.3" />
+          <text x="506" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#faf6f0">commercial_strategist</text>
+
+          <rect x="408" y="132" width="196" height="44" rx="7" fill="#31231b" stroke="#735847" stroke-width="1.3" />
+          <text x="506" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#faf6f0">pubsec_advisor</text>
+
+          <path d="M 604 36 C 630 36, 630 95, 654 95" fill="none" stroke="#b8a290" stroke-width="1.4" />
+          <line x1="604" y1="95" x2="654" y2="95" stroke="#b8a290" stroke-width="1.4" marker-end="url(#arrow)" />
+          <path d="M 604 154 C 630 154, 630 95, 654 95" fill="none" stroke="#b8a290" stroke-width="1.4" />
+
+          <rect x="658" y="42" width="192" height="106" rx="8" fill="#153528" stroke="#5ee3ad" stroke-width="1.6" />
+          <text x="754" y="70" text-anchor="middle" font-family="Questrial, sans-serif" font-size="14" fill="#faf6f0">4. Guard &amp; Score</text>
+          <text x="754" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#7ef0c2">HITL + Taint + Redact</text>
+          <text x="754" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#7ef0c2">Trajectory: 1.0</text>
+          <text x="754" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#7ef0c2">LLM Judge: 1.0</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Essays / Substack Hub -->
+    <section id="essays" aria-labelledby="essays-heading">
+      <div class="section-head">
+        <h2 id="essays-heading">Field Notes &amp; Essays</h2>
+        <p class="section-sub">Plain-language walkthroughs backed by live MIT-licensed code.</p>
+      </div>
+
+      <article class="essay-feature">
+        <div class="essay-meta">
+          <span class="tag">Issue #1 &middot; Featured</span>
+          <span>5 min read</span>
+          <span>Labs 03 &amp; 06</span>
+        </div>
+        <h3>Our Best AI Answer Got a 16%. Here Is How We Actually Grade Agents.</h3>
+        <div class="essay-body">
+          <p>
+            I built a small AI team on Google Cloud: one router and three specialist agents. Ask it a staffing or compliance question, it hands it to the right specialist, runs the math, and answers. Almost like magic. Until you try to scale it.
+          </p>
+          <p>
+            Watch what happened the first time I tested it automatically. The grader gave our best answer a 16%. Every fact was right. The grader just counted matching words against a short summary. That test was an <strong>evaluation</strong>: a repeatable check that grades how an agent performs on real work. Designing good evaluations is how we work with agents to build agentic systems rooted in the actual problems we want to solve.
+          </p>
+        </div>
+
+        <button id="toggle-essay" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="essay-expanded">Read full walkthrough &amp; scorecard</button>
+
+        <div id="essay-expanded" class="essay-expanded">
+          <p style="color: var(--ink-muted); margin-top: 0;">
+            Once I changed the grader in <code>labs/06-evals-and-ci/eval_config.json</code> to check two things separately (did the agent call the right specialist and tool in order, and did a second Gemini judge confirm the answer made sense), all four real-world patterns passed:
+          </p>
+          <div class="table-wrap">
+            <table class="score-table">
+              <caption class="sr-only">Live ADK evaluation scorecard across four patterns</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Test Case</th>
+                  <th scope="col">Pattern</th>
+                  <th scope="col">Trajectory</th>
+                  <th scope="col">AI Judge</th>
+                  <th scope="col">Tokens</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>p1_tool_use_economics</code></td>
+                  <td>Tool Use</td>
+                  <td>1.0</td>
+                  <td>1.0</td>
+                  <td>4,224</td>
+                  <td><span class="pass-pill">PASSED</span></td>
+                </tr>
+                <tr>
+                  <td><code>p2_nondeterministic_ma_deal</code></td>
+                  <td>Non-Determinism</td>
+                  <td>1.0</td>
+                  <td>1.0</td>
+                  <td>3,394</td>
+                  <td><span class="pass-pill">PASSED</span></td>
+                </tr>
+                <tr>
+                  <td><code>p3_multi_turn_memory</code></td>
+                  <td>Multi-Turn Memory</td>
+                  <td>1.0</td>
+                  <td>1.0</td>
+                  <td>4,031</td>
+                  <td><span class="pass-pill">PASSED</span></td>
+                </tr>
+                <tr>
+                  <td><code>p4_multi_agent_handoff_pubsec</code></td>
+                  <td>Multi-Agent Handoff</td>
+                  <td>1.0</td>
+                  <td>1.0</td>
+                  <td>3,755</td>
+                  <td><span class="pass-pill">PASSED</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="color: var(--ink-muted); margin-bottom: 0;">
+            Every run prints exact token usage (around 3,800 tokens per question, well under a penny per decision), pairing unit economics with accuracy on every release.
+          </p>
+        </div>
+      </article>
+
+      <div class="essay-list">
+        <article class="essay-item">
+          <div class="essay-item-num">Issue #2 &middot; Security &amp; Governance</div>
+          <h3>System Prompts Leave Gaps. Put Guardrails in Code.</h3>
+          <p>One-time argument-bound HITL tokens, session taint tracking after external reads, and a zero-tool Quarantined Reader.</p>
+        </article>
+        <article class="essay-item">
+          <div class="essay-item-num">Issue #3 &middot; Program Delivery</div>
+          <h3>The Two-Zone Operating Model for Enterprise AI</h3>
+          <p>How coding agents and TPgMs accelerate Zone-0 synthetic code while platform engineers hold Zone-1 production IAM.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4-Layer Harness Interactive Explorer (Full WAI-ARIA Keyboard Support) -->
+    <section id="harness" aria-labelledby="harness-heading">
+      <div class="section-head">
+        <h2 id="harness-heading">The 4-Layer Agent Harness</h2>
+        <p class="section-sub">Select a layer (or use Left/Right arrow keys) to inspect the exact files and verification commands in <code>agent-lab</code>.</p>
+      </div>
+
+      <div class="harness-tabs" role="tablist" aria-label="Agent harness layers">
+        <button id="tab-learn" class="harness-tab active" data-layer="learn" role="tab" aria-selected="true" aria-controls="harness-panel" tabindex="0"><span class="tab-num">01</span>Learn</button>
+        <button id="tab-guard" class="harness-tab" data-layer="guard" role="tab" aria-selected="false" aria-controls="harness-panel" tabindex="-1"><span class="tab-num">02</span>Guard</button>
+        <button id="tab-review" class="harness-tab" data-layer="review" role="tab" aria-selected="false" aria-controls="harness-panel" tabindex="-1"><span class="tab-num">03</span>Review</button>
+        <button id="tab-score" class="harness-tab" data-layer="score" role="tab" aria-selected="false" aria-controls="harness-panel" tabindex="-1"><span class="tab-num">04</span>Score</button>
+      </div>
+
+      <div class="harness-panel" id="harness-panel" role="tabpanel" aria-labelledby="tab-learn" tabindex="0">
+        <h3 id="h-title"></h3>
+        <p id="h-desc"></p>
+        <div class="file-chips" id="h-files"></div>
+        <div class="code-box">
+          <button class="copy-btn" type="button" data-copy-target="h-cmd" aria-label="Copy verification command for current harness layer">Copy</button>
+          <pre id="h-cmd"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 id="work-heading">Selected Architecture &amp; FDE Work</h2>
+        <p class="section-sub">Direct links to public code, Terraform modules, and ADRs.</p>
+      </div>
+
+      <div class="work-grid">
+        <a class="work-card" href="https://github.com/eriqeiland/agent-lab/tree/main/labs/03-multi-agent-coordinator" target="_blank" rel="noopener">
+          <div>
+            <div class="work-kicker">Multi-Agent Architecture</div>
+            <h3>DCT Market Advisor Coordinator</h3>
+            <p>Zero-tool router delegating to three disjoint specialists covering staffing economics, commercial M&amp;A, and DoD IL5/IL6 compliance.</p>
+          </div>
+          <span class="work-link">labs/03-multi-agent-coordinator <span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in new tab)</span></span>
+        </a>
+
+        <a class="work-card" href="https://github.com/eriqeiland/agent-lab/tree/main/labs/08-security-governance" target="_blank" rel="noopener">
+          <div>
+            <div class="work-kicker">Runtime Security</div>
+            <h3>Quarantined Reader, Taint &amp; Two-Stage ACL</h3>
+            <p>Zero-tool Pydantic intake reader, one-time scoped HITL tokens, session taint tracking, and pre-filter plus live fine-grained ACL trimming.</p>
+          </div>
+          <span class="work-link">labs/08-security-governance <span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in new tab)</span></span>
+        </a>
+
+        <a class="work-card" href="https://github.com/eriqeiland/agent-lab/blob/main/docs/fde-starter-pack.md" target="_blank" rel="noopener">
+          <div>
+            <div class="work-kicker">Forward Deployed Engineering</div>
+            <h3>5-Day FDE Starter Pack</h3>
+            <p>Field playbook taking an enterprise customer from Day-1 discovery and synthetic test packs to a private Cloud Run UI and 4 executive KPIs.</p>
+          </div>
+          <span class="work-link">docs/fde-starter-pack.md <span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in new tab)</span></span>
+        </a>
+
+        <a class="work-card" href="https://github.com/eriqeiland/agent-lab/blob/main/scripts/agentic_security_scan.py" target="_blank" rel="noopener">
+          <div>
+            <div class="work-kicker">Automated Governance</div>
+            <h3>Agentic Security &amp; Spec Scanner</h3>
+            <p>CI gate checking 8 deterministic rules (SEC-001 through SEC-008) across Python agents, Terraform IAM, Dockerfiles, and new system specs.</p>
+          </div>
+          <span class="work-link">scripts/agentic_security_scan.py <span aria-hidden="true">&rarr;</span><span class="sr-only"> (opens in new tab)</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Verify Everything Yourself -->
+    <section id="verify" style="border-bottom: none;" aria-labelledby="verify-heading">
+      <div class="section-head">
+        <h2 id="verify-heading">Verify Everything Yourself</h2>
+        <p class="section-sub">Every claim on this page is backed by runnable commands.</p>
+      </div>
+
+      <div class="code-box">
+        <button class="copy-btn" type="button" data-copy-target="str-cmd" aria-label="Copy full verification script">Copy</button>
+        <pre id="str-cmd">git clone https://github.com/eriqeiland/agent-lab.git &amp;&amp; cd agent-lab
+pip install -r requirements.txt
+
+# 1. Run all 65 offline unit, red-team, and schema tests ($0, no API key)
+pytest -q
+
+# 2. Run the automated Enterprise Agentic Security &amp; Spec Scanner
+python3 scripts/agentic_security_scan.py --spec docs/agent-spec-template.md
+
+# 3. Run the live 4-pattern ADK evaluation suite (requires GOOGLE_API_KEY)
+adk eval labs/03-multi-agent-coordinator/dct_market_advisor \
+  labs/06-evals-and-ci/dct_evalset.evalset.json \
+  --config_file_path labs/06-evals-and-ci/eval_config.json \
+  --print_detailed_results</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>&copy; 2026 Eriq Eiland &middot; Hosted on Google Cloud (Firebase Hosting)</span>
+    <span>
+      <a href="https://github.com/eriqeiland/agent-lab" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+      &middot;
+      <a href="https://github.com/eriqeiland/agent-lab/tree/main/docs/adr" target="_blank" rel="noopener">8 ADRs<span class="sr-only"> (opens in new tab)</span></a>
+      &middot;
+      <a href="https://github.com/eriqeiland/agent-lab/blob/main/LICENSE" target="_blank" rel="noopener">MIT License<span class="sr-only"> (opens in new tab)</span></a>
+    </span>
+  </footer>
+
+  <script>
+    const HARNESS = {
+      learn: {
+        title: "01. Learn: Context Maps & Progressive Skills",
+        desc: "Keeps agent context small and accurate by encoding repo maps, architecture invariants, and real failure lessons into AGENTS.md and progressive-disclosure skills.",
+        files: [
+          ["AGENTS.md", "https://github.com/eriqeiland/agent-lab/blob/main/AGENTS.md"],
+          [".agents/skills/adk-lab-builder/SKILL.md", "https://github.com/eriqeiland/agent-lab/blob/main/.agents/skills/adk-lab-builder/SKILL.md"],
+          ["labs/04-mcp-tools/", "https://github.com/eriqeiland/agent-lab/tree/main/labs/04-mcp-tools"]
+        ],
+        cmd: "cat AGENTS.md && cat .agents/skills/adk-lab-builder/SKILL.md"
+      },
+      guard: {
+        title: "02. Guard: Runtime Callbacks, Taint & CI Gates",
+        desc: "Locks security into deterministic code: before_model, before_tool (one-time scoped HITL), after_tool (indirect injection screen + session taint), Quarantined Reader, pinned deps, CI test floor, and SEC-001..SEC-008 scanner.",
+        files: [
+          ["labs/08-security-governance/", "https://github.com/eriqeiland/agent-lab/tree/main/labs/08-security-governance"],
+          ["scripts/agentic_security_scan.py", "https://github.com/eriqeiland/agent-lab/blob/main/scripts/agentic_security_scan.py"],
+          ["terraform/cloud-run-adk/iam.tf", "https://github.com/eriqeiland/agent-lab/blob/main/terraform/cloud-run-adk/iam.tf"]
+        ],
+        cmd: "python3 scripts/agentic_security_scan.py --spec docs/agent-spec-template.md"
+      },
+      review: {
+        title: "03. Review: ADRs & Human-Comprehension PRs",
+        desc: "Every major architectural trade-off ships with a 1-page ADR and a PR template requiring security/cost deltas and exact Steps-to-Reproduce commands.",
+        files: [
+          ["docs/adr/ (001..007)", "https://github.com/eriqeiland/agent-lab/tree/main/docs/adr"],
+          [".github/pull_request_template.md", "https://github.com/eriqeiland/agent-lab/blob/main/.github/pull_request_template.md"],
+          ["docs/agent-spec-template.md", "https://github.com/eriqeiland/agent-lab/blob/main/docs/agent-spec-template.md"]
+        ],
+        cmd: "ls docs/adr/ && cat .github/pull_request_template.md"
+      },
+      score: {
+        title: "04. Score: Trajectory + LLM-as-a-Judge Evals",
+        desc: "Grades actions and final meaning separately across tool use, non-determinism, multi-turn memory, and multi-agent handoffs, with optional GCS persistence for regression tracking.",
+        files: [
+          ["labs/06-evals-and-ci/dct_evalset.evalset.json", "https://github.com/eriqeiland/agent-lab/blob/main/labs/06-evals-and-ci/dct_evalset.evalset.json"],
+          ["labs/06-evals-and-ci/eval_config.json", "https://github.com/eriqeiland/agent-lab/blob/main/labs/06-evals-and-ci/eval_config.json"],
+          ["docs/adr/007-agent-eval-harness.md", "https://github.com/eriqeiland/agent-lab/blob/main/docs/adr/007-agent-eval-harness.md"]
+        ],
+        cmd: "adk eval labs/03-multi-agent-coordinator/dct_market_advisor labs/06-evals-and-ci/dct_evalset.evalset.json --config_file_path labs/06-evals-and-ci/eval_config.json --print_detailed_results"
+      }
+    };
+
+    const tabs = Array.from(document.querySelectorAll(".harness-tab"));
+    const panel = document.getElementById("harness-panel");
+    const liveStatus = document.getElementById("live-status");
+
+    function announce(message) {
+      liveStatus.textContent = "";
+      requestAnimationFrame(() => { liveStatus.textContent = message; });
+    }
+
+    function renderHarness(key, focusTab = false) {
+      const item = HARNESS[key];
+      document.getElementById("h-title").textContent = item.title;
+      document.getElementById("h-desc").textContent = item.desc;
+      document.getElementById("h-cmd").textContent = item.cmd;
+      const filesEl = document.getElementById("h-files");
+      filesEl.innerHTML = item.files
+        .map(([label, href]) => `<a class="file-chip" href="${href}" target="_blank" rel="noopener">${label}<span class="sr-only"> (opens in new tab)</span></a>`)
+        .join("");
+
+      tabs.forEach(btn => {
+        const active = btn.dataset.layer === key;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        if (active) {
+          panel.setAttribute("aria-labelledby", btn.id);
+          if (focusTab) btn.focus();
+        }
+      });
+    }
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => renderHarness(btn.dataset.layer));
+      btn.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          renderHarness(tabs[next].dataset.layer, true);
+        }
+      });
+    });
+    renderHarness("learn");
+
+    const toggleBtn = document.getElementById("toggle-essay");
+    const expanded = document.getElementById("essay-expanded");
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = expanded.classList.toggle("open");
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBtn.textContent = isOpen ? "Collapse walkthrough" : "Read full walkthrough & scorecard";
+      announce(isOpen ? "Expanded Issue 1 walkthrough and scorecard." : "Collapsed Issue 1 walkthrough.");
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.copyTarget).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = "Copied";
+          announce("Command copied to clipboard.");
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch (_) {
+          btn.textContent = "Select";
+          announce("Clipboard unavailable; select and copy manually.");
+        }
+      });
+    });
+
+    (function () {
+      document.documentElement.classList.add("js");
+      const t = document.getElementById("nav-toggle"), n = document.getElementById("primary-nav");
+      const set = (o) => { n.classList.toggle("open", o); t.setAttribute("aria-expanded", String(o)); };
+      t.addEventListener("click", () => set(!n.classList.contains("open")));
+      n.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && n.classList.contains("open")) { set(false); t.focus(); } });
+      window.matchMedia("(min-width: 781px)").addEventListener("change", () => set(false));
+    })();
+  </script>
+</body>
+</html>
