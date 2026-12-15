@@ -293,3 +293,12 @@ def test_agentic_security_scanner_passes_repo_and_flags_incomplete_spec(tmp_path
     findings = mod.scan_spec(bad_spec)
     assert len(findings) == 6
     assert all(f.rule_id == "SEC-008" and f.severity == "HIGH" for f in findings)
+
+
+def test_cloud_workstation_terraform_enforces_guardrails():
+    ws_main = (REPO_ROOT / "terraform" / "cloud-workstation" / "main.tf").read_text(encoding="utf-8")
+    ws_vars = (REPO_ROOT / "terraform" / "cloud-workstation" / "variables.tf").read_text(encoding="utf-8")
+    assert "disable_public_ip_addresses" in ws_main
+    assert "enable_secure_boot" in ws_main
+    assert "roles/workstations.user" in ws_main
+    assert "allUsers" in ws_vars and "prohibited" in ws_vars.lower()

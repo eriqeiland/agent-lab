@@ -109,7 +109,7 @@ def scan_repo(repo_root: Path) -> list[Finding]:
                 )
             )
 
-    # SEC-005: Terraform Cloud Run IAM bindings & no public allUsers.
+    # SEC-005: Terraform Cloud Run & Cloud Workstations IAM bindings & no public allUsers.
     tf_dir = repo_root / "terraform" / "cloud-run-adk"
     if tf_dir.exists():
         combined_tf = "\n".join(p.read_text(encoding="utf-8") for p in sorted(tf_dir.glob("*.tf")))
@@ -129,6 +129,37 @@ def scan_repo(repo_root: Path) -> list[Finding]:
                     "CRITICAL",
                     "terraform/cloud-run-adk",
                     "Public Cloud Run IAM member (allUsers/allAuthenticatedUsers) is prohibited.",
+                )
+            )
+
+    ws_dir = repo_root / "terraform" / "cloud-workstation"
+    if ws_dir.exists():
+        ws_tf = "\n".join(p.read_text(encoding="utf-8") for p in sorted(ws_dir.glob("*.tf")))
+        if "disable_public_ip_addresses" not in ws_tf or "idle_timeout" not in ws_tf:
+            findings.append(
+                Finding(
+                    "SEC-005",
+                    "HIGH",
+                    "terraform/cloud-workstation",
+                    "Cloud Workstations module must enforce disable_public_ip_addresses and idle_timeout.",
+                )
+            )
+        if "google_project_iam_member" not in ws_tf:
+            findings.append(
+                Finding(
+                    "SEC-005",
+                    "HIGH",
+                    "terraform/cloud-workstation",
+                    "Cloud Workstations module missing least-privilege SA IAM bindings.",
+                )
+            )
+        if re.search(r'member\s*=\s*"(allUsers|allAuthenticatedUsers)"', ws_tf):
+            findings.append(
+                Finding(
+                    "SEC-005",
+                    "CRITICAL",
+                    "terraform/cloud-workstation",
+                    "Public IAM member (allUsers/allAuthenticatedUsers) is prohibited on Cloud Workstations.",
                 )
             )
 
