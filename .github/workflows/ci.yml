@@ -24,7 +24,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import re, subprocess, sys
-          MIN_TESTS = 55
+          MIN_TESTS = 60
           out = subprocess.check_output(["pytest", "--collect-only", "-q"], text=True)
           m = re.search(r"(\d+)\s+tests?\s+collected", out)
           count = int(m.group(1)) if m else 0
@@ -33,6 +33,8 @@ jobs:
               print(f"ERROR: Test count {count} fell below floor {MIN_TESTS}!", file=sys.stderr)
               sys.exit(1)
           PY
+      - name: Agentic security & spec scan (SEC-001..SEC-008)
+        run: python3 scripts/agentic_security_scan.py --spec docs/agent-spec-template.md
       - name: Zone-0 synthetic-data & secret guard
         run: |
           python3 - <<'PY'
