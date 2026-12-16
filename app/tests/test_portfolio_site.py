@@ -40,3 +40,11 @@ def test_site_is_mobile_reactive():
     assert 'id="nav-toggle"' in html and 'aria-expanded="false"' in html
     assert 'aria-controls="primary-nav"' in html
     assert "env(safe-area-inset-left)" in html
+
+
+def test_site_has_no_hardcoded_test_count_and_csp_present():
+    html = (REPO_ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert ">65<" not in html and "all 65" not in html
+    cfg = json.loads((REPO_ROOT / "firebase.json").read_text(encoding="utf-8"))
+    values = {h["key"]: h["value"] for b in cfg["hosting"]["headers"] for h in b["headers"]}
+    assert "frame-ancestors 'none'" in values["Content-Security-Policy"]

@@ -2,6 +2,17 @@
 
 All notable milestones shipped to `main` via pull request, in reverse chronological order.
 
+## [Hardening] 2026-12-16 - Review fixes
+- Shadow-mode NDJSON no longer writes raw prompts by default (SHA-256 + length); opt-in `include_prompt`.
+- Added Content-Security-Policy and cache headers to `firebase.json`; removed hard-coded test count from the site.
+- Pinned GitHub Actions to commit SHAs; added CodeQL and Dependabot; added ADR-009 (static site on Firebase Hosting).
+
+## [PR #15] 2026-12-15 - Portfolio site (`site/`) + Firebase Hosting config
+- Single-file, WCAG 2.1 AA, dark chocolate and mint site; mobile-reactive nav; deployed to Firebase Hosting.
+
+## [PR #14] 2026-12-15 - Shadow mode recorder, CODEOWNERS, 5-phase GCP delivery workflow
+- Added `labs/06-evals-and-ci/shadow_mode.py`, `.github/CODEOWNERS`, `docs/gcp-5-phase-delivery-workflow.md`.
+
 ## [PR #13] 2026-12-15 — Cloud Workstations Module, ADR-008 & Project Change Log
 - Added `terraform/cloud-workstation/` Zone-0 module (Lean default + Regulated opt-in, Shielded VM, `disable_public_ip_addresses = true`, 30-min `idle_timeout`, least-privilege `ws-agent-dev-sa`, group-based `roles/workstations.user` onboarding).
 - Added `docs/adr/008-cloud-workstations-agentic-dev.md` (ADR-008) and extended `scripts/agentic_security_scan.py` (`SEC-005`) + CI `terraform validate` to cover `terraform/cloud-workstation`.
