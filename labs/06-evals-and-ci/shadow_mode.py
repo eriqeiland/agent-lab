@@ -10,6 +10,7 @@ alongside live human decisions:
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -27,9 +28,26 @@ class ShadowRecord:
     tokens: int
 
 
-def write_bigquery_ndjson(records: Iterable[ShadowRecord], output_path: Path) -> int:
-    """Write shadow comparisons as BigQuery-loadable newline-delimited JSON."""
-    lines = [json.dumps(asdict(r), sort_keys=True) for r in records]
+def _row(record: ShadowRecord, include_prompt: bool) -> dict:
+    """Return a BigQuery row. Raw prompts may contain PII, so they are hashed by default."""
+    row = asdict(record)
+    prompt = row.pop("prompt")
+    row["prompt_sha256"] = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+    row["prompt_chars"] = len(prompt)
+    if include_prompt:
+        row["prompt"] = prompt
+    return row
+
+
+def write_bigquery_ndjson(
+    records: Iterable[ShadowRecord], output_path: Path, *, include_prompt: bool = False
+) -> int:
+    """Write shadow comparisons as BigQuery-loadable newline-delimited JSON.
+
+    The raw prompt is replaced by `prompt_sha256` + `prompt_chars` unless
+    `include_prompt=True` (only for synthetic data or an approved, access-controlled table).
+    """
+    lines = [json.dumps(_row(r, include_prompt), sort_keys=True) for r in records]
     output_path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     return len(lines)
 
@@ -72,7 +90,10 @@ def evaluate_shadow_readiness(
 
 
 def export_misses_to_eval_stubs(records: Iterable[ShadowRecord]) -> list[dict]:
-    """Convert failed shadow cases into ADK EvalCase stubs for hillclimbing."""
+    """Convert failed shadow cases into ADK EvalCase stubs for hillclimbing.
+
+    Stubs contain the raw prompt. Review and redact them before committing to a repo.
+    """
     stubs: list[dict] = []
     for r in records:
         if not r.agreed:
