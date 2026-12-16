@@ -1,0 +1,11 @@
+{
+  "requester": "dev-user@example.com",
+  "team": "platform-demo",
+  "env": "dev",
+  "cost_center": "CC-0000",
+  "machine_tier": "small",
+  "budget_usd": 200,
+  "ttl_days": 14,
+  "region": "us-central1",
+  "justification": "Sandbox workstation for evaluating an agent prototype."
+}
