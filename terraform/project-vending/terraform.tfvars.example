@@ -1,0 +1,15 @@
+billing_account = "<BILLING_ACCOUNT>"
+max_budget_cap  = 500
+
+projects = {
+  dev-alice = {
+    project_id        = "agent-ws-<PROJECT_ID>"
+    folder_id         = "folders/<FOLDER_ID>"
+    owner             = "alice"
+    cost_center       = "cc-1234"
+    env               = "dev"
+    vend_request_id   = "req-0001"
+    budget_cap        = 200
+    developer_members = ["user:alice@<ORG_DOMAIN>"]
+  }
+}

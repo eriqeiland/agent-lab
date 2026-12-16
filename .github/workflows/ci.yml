@@ -82,7 +82,7 @@ jobs:
         run: terraform fmt -check -recursive terraform/
       - name: Terraform validate (all Zone-0 modules)
         run: |
-          for m in terraform/landing-zone terraform/kms terraform/cloud-run-adk terraform/cloud-workstation; do
+          for m in terraform/landing-zone terraform/kms terraform/cloud-run-adk terraform/cloud-workstation terraform/project-vending; do
             echo "=== Validating $m ==="
             (cd "$m" && terraform init -backend=false -input=false && terraform validate)
           done
